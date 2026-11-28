@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}SecureLearn | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">CYBERSECURITY AWARENESS</div>
+  <h1>Learn to stay safe online.</h1>
+  <p>Test your knowledge of phishing, passwords, safe browsing, and everyday cybersecurity practices.</p>
+  <a class="button" href="{{ url_for('quiz') }}">Start the quiz →</a>
+</section>
+<section class="cards">
+  <article class="card"><div class="icon">🎯</div><h3>Simple quiz</h3><p>Answer multiple-choice cybersecurity questions.</p></article>
+  <article class="card"><div class="icon">📊</div><h3>Instant score</h3><p>Get your score automatically after submission.</p></article>
+  <article class="card"><div class="icon">💡</div><h3>Learn from answers</h3><p>Review correct answers with short explanations.</p></article>
+</section>
+<div class="notice">This learning demo uses sample quiz content and stores submitted results in PostgreSQL.</div>
+{% endblock %}

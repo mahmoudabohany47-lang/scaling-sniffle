@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}SecureLearn | Result{% endblock %}
+{% block content %}
+<section class="result-hero">
+  <div class="eyebrow">QUIZ COMPLETED</div>
+  <h1>Well done, {{ result.participant_name }}!</h1>
+  <div class="score">{{ result.score }} <span>/ {{ result.total_questions }}</span></div>
+  <p>Your score has been saved successfully.</p>
+</section>
+<h2 class="review-title">Answer review</h2>
+{% for a in answers %}
+  <article class="review-card">
+    <h3>{{ loop.index }}. {{ a.question_text }}</h3>
+    <p class="{{ 'correct' if a.is_correct else 'incorrect' }}">
+      {{ 'Correct answer' if a.is_correct else 'Your answer was incorrect' }}
+    </p>
+    <p><strong>Correct answer:</strong> {{ a.options[a.correct_option] }}</p>
+    <p class="explanation">{{ a.explanation }}</p>
+  </article>
+{% endfor %}
+<a class="button" href="{{ url_for('quiz') }}">Try again</a>
+{% endblock %}

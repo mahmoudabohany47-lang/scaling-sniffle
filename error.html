@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}SecureLearn | Service unavailable{% endblock %}
+{% block content %}
+<section class="error-card">
+  <h1>Application temporarily unavailable</h1>
+  <p>The application could not connect to its PostgreSQL database.</p>
+  <p>Please check that PostgreSQL is running and that DATABASE_URL is correct, then refresh this page.</p>
+</section>
+{% endblock %}
